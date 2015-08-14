@@ -184,17 +184,13 @@ In these steps we prepare the job manager and user configuration files.
            skel_JM_cfg   Job manager configuration file template.
 
 
-2. Rename the template job manager configuration file to contain the name of the example project.
+2. Rename the template job manager and user configuration files to contain the name of the example project.
   
     ` > mv skel_JM_cfg example_JM_cfg`
-
-     
-3. Rename the template user configuration file to contain the name of the example project.
-  
     ` > mv skel_cfg example_cfg`
+     
 
-
-4. Open the job manager configuration file in a text editor and set the following variable values.
+3. Open the job manager configuration file in a text editor and set the following variable values.
    
     ` > emacs -nw example_JM_cfg `
 
@@ -205,7 +201,7 @@ In these steps we prepare the job manager and user configuration files.
 
 
 
-5. Open the user configuration file in a text editor and set the following variable values.
+4. Open the user configuration file in a text editor and set the following variable values.
    
     ` > emacs -nw example_cfg `
 
@@ -214,7 +210,80 @@ In these steps we prepare the job manager and user configuration files.
         FunctionPath = /rhome/pcs/projects/example
 
 
-        ProjectName = example
-        TempJMDir = /home/pcs/jm/example/Temp
-        JMInfoFullPath = /home/pcs/jm/example/Usage/example_jmUsageInfo.mat
-        UserCfgFilename = example_cfg
+
+## Create the Example Worker 
+
+In this step we create the worker function which is executed by each task.
+
+1. Create the project directory to contain the worker under the PCS account.
+
+   ` > mkdir -p ~/projects/example `
+
+
+2. Create the worker script.
+
+   ` > cd ~/projects/example `
+   
+   ` > emacs -nw exampleWorker.m `
+
+   Add the following code to the worker script
+
+        function TaskState = exampleWorker( InputParam )
+
+          TaskState.u = InputParam.u + 1;
+     
+        end
+
+
+   
+## Prepare User Account to Launch Jobs
+
+In order to execute jobs using the example job manager, a cluster user account must be configured.
+
+1. Switch to the project account management directory
+
+  ` > cd ~/acctm/proj `
+
+
+2. Execute the project creation script.
+
+  ` > ./cr_proj_dir /home/UN UN example `
+ 
+   where UN is your username on the WCRL cluster, for example "vtalreja"
+
+
+## Create example job file and execute
+
+This step describes the steps to create and execute an example job.
+
+1. Log in to the cluster using your credentials
+
+   ` > ssh UN@wcrl.csee.wvu.edu `
+
+   where UN is your username.
+
+
+2. Create an example job file.
+
+   ` > matlab `
+
+At the MATLAB prompt, create data structures for the job and save
+
+   ` >> JobParam.u = 1 `
+
+   ` >> JobState.u_s = 0`
+
+   ` >> save example_job.mat `
+
+   ` >> exit `
+
+3. Execute the job by moving it into the job input queue.
+
+   ` > cp example_job.mat ~/Projects/example/JobIn `
+
+
+4. Once the job is finished executing, it will appear in the job output queue.
+
+   ` ~/Projects/example/JobOut`
+
+    Open the completed job file in MATLAB and observe its contents.
