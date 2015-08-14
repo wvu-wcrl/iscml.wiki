@@ -187,6 +187,7 @@ In these steps we prepare the job manager and user configuration files.
 2. Rename the template job manager and user configuration files to contain the name of the example project.
   
     ` > mv skel_JM_cfg example_JM_cfg`
+
     ` > mv skel_cfg example_cfg`
      
 
@@ -208,6 +209,35 @@ In these steps we prepare the job manager and user configuration files.
         CodeRoot = /home/pcs/projects/example
         FunctionName = exampleWorker
         FunctionPath = /rhome/pcs/projects/example
+
+
+## Add the job manager to the PCS startup scripts
+
+These steps describes the process to add the example job manager to the PCS
+startup scripts so that the job manager can be started quickly.
+
+1. Switch to the PCS supporting scripts directory
+
+   ` > cd ~/tc/supp `
+
+2. Add the example job manager to the startup scripts
+
+   Edit the file *jms* in a text editor and add the following
+
+         # example job manager                                                                                                                
+         jm_example(){
+         QCfg=$1
+
+         PATH_JM=/home/pcs/jm/example/src                  # path to BEC JM startup script                                                    
+         JM_CFG=/home/pcs/jm/example/cfg/example_JM_cfg   # path to configuration file                                                        
+
+         screen -S example_$Q -m -d matlab -r "cd $PATH_JM; StartJM('$JM_CFG','$QCfg')"
+         }
+
+
+3. Start the job manager by executing the following
+
+   ` > pcs short start example `
 
 
 
