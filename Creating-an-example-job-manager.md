@@ -18,7 +18,8 @@ It is assumed that the reader
 
   3. possesses fundamental knowledge of MATLAB and Linux command line usage.
 
-
+ 
+Follow the instructions in the following sections in order to create an example job manager!
 
 
 ## Implementing the Job Manager Class
