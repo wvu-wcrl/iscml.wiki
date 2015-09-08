@@ -18,4 +18,25 @@ The name of the example application is _IrisCloud_.
 # Create the Worker Task
   The worker task executes Osiris to produce a matching score given two input images and a set of Osiris parameters.  
 
+The work task implementation is created under PCS path
+  projects/IrisCloud/algorithms/
+
+
+The entry function for the worker is defined in script
+  projects/IrisCloud/algorithms/osiris/IrisCloud.m
+
+The entry function selects the specific matching algorithm to execute as specified
+by the task input parameters.
+
+The input to IrisCloud is the data structure
+
+    InputParam
+
+a MATLAB structure containing the following variables
+
+    InputParam.AlgorithmParams    Parameters specific to the chosen algorithm
+              .AlgorithmParams.AlgorithmType   {osiris, HOG}.  The algorithm type. Determines
+                                                               specific algorithm code to execute.
+               
+ 
 
