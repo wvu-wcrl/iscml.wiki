@@ -19,16 +19,19 @@ The name of the example application is _IrisCloud_.
   The worker task executes Osiris to produce a matching score given two input images and a set of Osiris parameters.  
 
 The work task implementation is created under PCS path
-  projects/IrisCloud/algorithms/
+
+    projects/IrisCloud/algorithms/
 
 
 The entry function for the worker is defined in script
-  projects/IrisCloud/algorithms/osiris/IrisCloud.m
+
+    projects/IrisCloud/algorithms/osiris/IrisCloud.m
 
 The project configuration file for a user contains the following parameters
 which configure the path to the entry function
-  FunctionName = IrisCloud
-  FunctionPath = /rhome/pcs/projects/IrisCloud/algorithms/osiris
+
+    FunctionName = IrisCloud
+    FunctionPath = /rhome/pcs/projects/IrisCloud/algorithms/osiris
 
 
 The entry function selects the specific matching algorithm to execute as specified
