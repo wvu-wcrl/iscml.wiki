@@ -129,12 +129,45 @@ UN
 1. Enroll the testing user account as a member of the IrisCloud project.
  
     > sudo ~/acctm/proj/cr_proj_dir /home/UN UN IrisCloud
+
    where UN is your cluster username.
 
 1. Start the IrisCloud job manager. Specify the short queue.
 
     > sudo pcs short start IrisCloud
 
+1. Log in to the cluster using your username.
 
+    > ssh UN@wcrl.csee.wvu.edu
 
+1. Copy test images to your IrisCloud data directory.
 
+    > cp /home/pcs/jm/IrisCloud/tst/*.tiff Projects/IrisCloud/Data/
+
+1. Create the test job file and copy to your IrisCloud job input directory.
+
+    > matlab
+
+    >> JobParam.ImageOnePath = '/rhome/UN/Projects/IrisCloud/Data/image1.tiff'
+    >> JobParam.ImageTwoPath = '/rhome/UN/Projects/IrisCloud/Data/image2.tiff'
+    >> JobParam.UserType = 'EndUser'
+
+    >> JobState.MatchingScore = '-9.99'
+
+    >> save('test_iriscloud.mat', 'JobParam', 'JobState')
+    >> exit
+
+    > cp test_iriscloud.mat ~/Projects/IrisCloud/JobIn
+
+1. Load completed job file and observe output
+
+    > matlab
+
+    >> load ~/Projects/IrisCloud/JobOut/test_iriscloud.mat
+
+    >> JobState.MatchingScore
+
+       MatchingScore should contain a value ~0.47. 
+ 
+       If MatchingScore is not close to this value or JobState does not exist, check
+       variable JobInfo for debugging information.
