@@ -15,6 +15,8 @@ to compute a matching score between two images submitted to the IrisCloud PCS ap
 
 The name of the example application is _IrisCloud_.
 
+
+
 # Create the Worker Task
   The worker task executes Osiris to produce a matching score given two input images and a set of Osiris parameters.  
 
@@ -37,7 +39,7 @@ which configure the path to the entry function
 The entry function selects the specific matching algorithm to execute as specified
 by the task input parameters.
 
-The input to IrisCloud is the data structure
+The input to IrisCloud worker is the data structure
 
     InputParam
 
@@ -49,4 +51,48 @@ a MATLAB structure containing the following variables
                
  The script which executes Osiris is
    projects/IrisCloud/Algorithms/osiris/Matching.m
+
+
+
+
+
+# Create the IrisCloud Job Manager
+
+  Following the instructions in the tutorial [Creating an example job manager](https://github.com/wvu-wcrl/iscml/wiki/Creating-an-example-job-manager), create the IrisCloud job manager.
+
+The IrisCloud job manager implementation is contained at PCS path
+   jm/IrisCloud
+
+The JobParam data structure read from the user has contents
+
+    JobParam.UserType         {EndUser, Developer}  
+    JobParam.ImageOnePath     Filesystem path to first image submitted by user.
+    JobParam.ImageTwoPath     Filesystem path to second image submitted by user.
+
+Job pre-processing adds a structure to JobParam containing algorithm parameters as
+
+    JobParam.AlgorithmParams  Matching algorithm parameters.
+
+The job state structure read from the user contains a variable which stores
+  the matching score
+    
+    JobState.MatchingScore = -9.99
+
+  The value -9.99 is used by the job manager to determine whether to stop the job.  Once a task
+  returns a computed matching score, it will take a value between 0 and 1.  When the value changes,
+  the job manager halts the job.
+
+
+
+  The task input parameter structure is 
+   
+     InputParam
+
+  The job manager creates InputParam and loads it with the following values
+    
+      InputParam.ImageOnePath         Filesystem path to first image submitted by user.
+      InputParam.ImageTwoPath                     "      second "
+      InputParam.AlgorithmParams      Matching algorithm parameters.
+      InputParam.UserType             {EndUser, Developer}
+      InputParam.JobState             Structure containing matching score.
 
