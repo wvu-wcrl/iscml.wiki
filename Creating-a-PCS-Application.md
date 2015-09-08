@@ -25,6 +25,12 @@ The work task implementation is created under PCS path
 The entry function for the worker is defined in script
   projects/IrisCloud/algorithms/osiris/IrisCloud.m
 
+The project configuration file for a user contains the following parameters
+which configure the path to the entry function
+  FunctionName = IrisCloud
+  FunctionPath = /rhome/pcs/projects/IrisCloud/algorithms/osiris
+
+
 The entry function selects the specific matching algorithm to execute as specified
 by the task input parameters.
 
@@ -34,9 +40,10 @@ The input to IrisCloud is the data structure
 
 a MATLAB structure containing the following variables
 
-    InputParam.AlgorithmParams    Parameters specific to the chosen algorithm
+    InputParam.AlgorithmParams                 Parameters specific to the chosen algorithm
               .AlgorithmParams.AlgorithmType   {osiris, HOG}.  The algorithm type. Determines
                                                                specific algorithm code to execute.
                
- 
+ The script which executes Osiris is
+   projects/IrisCloud/Algorithms/osiris/Matching.m
 
