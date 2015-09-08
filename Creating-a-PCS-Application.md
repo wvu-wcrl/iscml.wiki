@@ -122,50 +122,50 @@ properly deployed to compute matching scores using the Osiris library.
 
 UN
 
-0. Log in to the cluster as the PCS user.
+1. Log in to the cluster as the PCS user.
 
-    > ssh pcs@wcrl.csee.wvu.edu
+    `> ssh pcs@wcrl.csee.wvu.edu`
 
-1. Enroll the testing user account as a member of the IrisCloud project.
+2. Enroll the testing user account as a member of the IrisCloud project.
  
-    > sudo ~/acctm/proj/cr_proj_dir /home/UN UN IrisCloud
+    `> sudo ~/acctm/proj/cr_proj_dir /home/UN UN IrisCloud`
 
    where UN is your cluster username.
 
-1. Start the IrisCloud job manager. Specify the short queue.
+3. Start the IrisCloud job manager. Specify the short queue.
 
-    > sudo pcs short start IrisCloud
+    `> sudo pcs short start IrisCloud`
 
-1. Log in to the cluster using your username.
+4. Log in to the cluster using your username.
 
-    > ssh UN@wcrl.csee.wvu.edu
+    `> ssh UN@wcrl.csee.wvu.edu`
 
-1. Copy test images to your IrisCloud data directory.
+5. Copy test images to your IrisCloud data directory.
 
-    > cp /home/pcs/jm/IrisCloud/tst/*.tiff Projects/IrisCloud/Data/
+    `> cp /home/pcs/jm/IrisCloud/tst/*.tiff Projects/IrisCloud/Data/`
 
-1. Create the test job file and copy to your IrisCloud job input directory.
+6. Create the test job file and copy to your IrisCloud job input directory.
 
-    > matlab
+    `> matlab`
 
-    >> JobParam.ImageOnePath = '/rhome/UN/Projects/IrisCloud/Data/image1.tiff'
-    >> JobParam.ImageTwoPath = '/rhome/UN/Projects/IrisCloud/Data/image2.tiff'
-    >> JobParam.UserType = 'EndUser'
+    `>> JobParam.ImageOnePath = '/rhome/UN/Projects/IrisCloud/Data/image1.tiff'`
+    `>> JobParam.ImageTwoPath = '/rhome/UN/Projects/IrisCloud/Data/image2.tiff'`
+    `>> JobParam.UserType = 'EndUser'`
 
-    >> JobState.MatchingScore = '-9.99'
+    `>> JobState.MatchingScore = '-9.99'`
 
-    >> save('test_iriscloud.mat', 'JobParam', 'JobState')
-    >> exit
+    `>> save('test_iriscloud.mat', 'JobParam', 'JobState')`
+    `>> exit`
 
-    > cp test_iriscloud.mat ~/Projects/IrisCloud/JobIn
+    `> cp test_iriscloud.mat ~/Projects/IrisCloud/JobIn`
 
-1. Load completed job file and observe output
+7. Load completed job file and observe output
 
-    > matlab
+    `> matlab`
 
-    >> load ~/Projects/IrisCloud/JobOut/test_iriscloud.mat
+    `>> load ~/Projects/IrisCloud/JobOut/test_iriscloud.mat`
 
-    >> JobState.MatchingScore
+    `>> JobState.MatchingScore`
 
        MatchingScore should contain a value ~0.47. 
  
