@@ -96,3 +96,45 @@ The job state structure read from the user contains a variable which stores
       InputParam.UserType             {EndUser, Developer}
       InputParam.JobState             Structure containing matching score.
 
+
+The task executes and computes a matching score using the selected matching algorithm.
+
+The matching is added to the JobState structure and returned to the user's job output queue.
+
+
+The user job manager configuration file specifies the following path to
+the worker code and user's job queue path
+
+    CodeRoot = /home/pcs/projects/IrisCloud
+    JobQueueRoot = <user_lhome>/Projects/IrisCloud
+
+
+
+# Unit Tests
+
+This section describes unit tests for the PCS IrisCloud application.
+
+
+## Matching using Osiris Algorithm
+
+This unit test describes a process for verifying that the IrisCloud job manager and worker are
+properly deployed to compute matching scores using the Osiris library.
+
+UN
+
+0. Log in to the cluster as the PCS user.
+
+    > ssh pcs@wcrl.csee.wvu.edu
+
+1. Enroll the testing user account as a member of the IrisCloud project.
+ 
+    > sudo ~/acctm/proj/cr_proj_dir /home/UN UN IrisCloud
+   where UN is your cluster username.
+
+1. Start the IrisCloud job manager. Specify the short queue.
+
+    > sudo pcs short start IrisCloud
+
+
+
+
